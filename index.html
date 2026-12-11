@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<title>تعريفات العلوم - أ. أحمد أبو جبل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1810;--brown:#4a2e1b;--gold:#8c6d3b;--gold-soft:#c4a97d;--paper:#fcf8f0;--cream:#f7f1e5;--muted:#7a5828;--red:#dc2626;--green:#15803d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Cairo',sans-serif;background:#2c221e;color:var(--ink);padding:16px 8px 40px;min-height:100vh;overflow-x:hidden}
+.hf{font-family:'Cairo',sans-serif}
+@page{size:A4 portrait;margin:0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.app-title{text-align:center;font-weight:900;font-size:clamp(15px,4.2vw,20px);color:#f3d59a;margin-bottom:12px;text-shadow:0 2px 8px rgba(0,0,0,.4);padding:0 8px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:16px;z-index:10;position:relative}
+.btn{font-family:'Cairo',sans-serif;font-weight:700;font-size:14px;border:0;border-radius:12px;padding:10px 14px;cursor:pointer;color:#fff;background:#b45309;box-shadow:0 4px 10px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent}
+.btn.alt{background:#4a2e1b}.btn.on{background:var(--green)}
+.score{font-family:'Cairo',sans-serif;font-weight:900;background:#fff8eb;color:var(--brown);border:2px solid var(--gold);border-radius:12px;padding:8px 14px;font-size:14px}
+
+#pages{display:flex;flex-direction:column;align-items:center;gap:20px;width:100%;max-width:900px;margin:0 auto}
+.page{width:100%;max-width:210mm;background:var(--paper);
+  background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.8),rgba(245,235,218,.5));
+  border:4px double var(--gold);outline:2px solid var(--brown);outline-offset:-8px;
+  padding:12px 14px 10px;display:flex;flex-direction:column;position:relative;box-shadow:0 12px 36px rgba(0,0,0,.45)}
+.corner{position:absolute;width:22px;height:22px;border:3px solid var(--gold);pointer-events:none}
+.c-tl{top:4px;left:4px;border-right:0;border-bottom:0}.c-tr{top:4px;right:4px;border-left:0;border-bottom:0}
+.c-bl{bottom:4px;left:4px;border-right:0;border-top:0}.c-br{bottom:4px;right:4px;border-left:0;border-top:0}
+
+header{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:8px}
+.ribbon{display:inline-block;background:var(--brown);color:var(--paper);padding:2px 14px;border-radius:99px;font-weight:700;font-size:12px;margin-bottom:4px}
+h1{font-size:clamp(15px,4.2vw,20px);font-weight:900;line-height:1.35}
+.sub{font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
+
+.skill{background:#fff;border:2px solid var(--gold);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.skill h3{font-family:'Cairo',sans-serif;font-size:13px;color:var(--brown);margin-bottom:6px;display:flex;align-items:center;gap:6px;line-height:1.4}
+.skill h3 .ic{background:var(--brown);color:#f3d59a;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none}
+
+.q{margin-bottom:7px;padding:6px 8px;background:var(--cream);border-radius:8px;border:1px dashed var(--gold-soft);transition:all .25s;break-inside:avoid;page-break-inside:avoid}
+.q.ok{background:#dcfce7;border-color:var(--green);border-style:solid}
+.q.bad{background:#fee2e2;border-color:var(--red);border-style:solid}
+.q .q-num{font-family:'Cairo',sans-serif;font-size:11px;font-weight:900;background:var(--gold);color:#fff;border-radius:99px;padding:1px 8px;display:inline-block;margin-left:6px}
+.q .q-txt{font-weight:700;font-size:13.5px;line-height:1.55}
+.opts{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:5px;padding-right:4px}
+.opts label{font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;padding:3px 6px;border-radius:6px;transition:background .2s}
+.opts label:hover{background:rgba(140,109,59,.12)}
+.opts input{accent-color:var(--brown);width:15px;height:15px}
+
+.feedback{font-size:12px;font-weight:800;margin-top:4px;display:none;align-items:center;gap:4px}
+.q.ok .feedback,.q.bad .feedback{display:flex}
+.q.ok .feedback{color:var(--green)}
+.q.bad .feedback{color:var(--red)}
+
+.note{background:#fff8eb;border:1px solid var(--gold);border-radius:10px;padding:6px 10px;text-align:center;font-size:12px;font-weight:700;margin-top:4px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font-size:10px;font-weight:700;color:var(--muted);padding:5px 4px 0;border-top:1px solid var(--gold);margin-top:auto}
+.spacer{flex:1}
+.idline{display:flex;flex-wrap:wrap;gap:8px;font-family:'Cairo',sans-serif;font-weight:700;font-size:12px;margin-bottom:6px}
+.idline span{flex:1;min-width:90px;border-bottom:1.5px dotted var(--gold);padding-bottom:2px}
+
+@media print{
+  body{background:none!important;padding:0!important}.no-print{display:none!important}
+  #pages{display:block!important;max-width:none!important;gap:0!important}
+  .page{width:210mm!important;height:auto!important;max-width:none!important;min-height:260mm!important;box-shadow:none!important;page-break-after:always;margin:0;padding:7mm 9mm 5mm;overflow:visible!important}
+  .page:last-child{page-break-after:auto}
+  .page,.q,.skill,header,.note,.foot,.idline{break-inside:avoid!important;page-break-inside:avoid!important}
+  /* ورقة امتحان نظيفة للحل الورقي: خط أكبر يملأ الصفحة، ولا تظهر إجابات ولا تصحيح */
+  .q-txt{font-size:17px!important;line-height:1.6!important}
+  .opts label{font-size:16px!important;padding:5px 8px!important}
+  .opts input{width:17px!important;height:17px!important}
+  .q{padding:12px!important;margin-bottom:14px!important}
+  .skill{padding:12px!important}
+  .skill h3{font-size:16px!important}
+  h1{font-size:24px!important}
+  .sub{font-size:13px!important}
+  .note{font-size:14px!important}
+  .feedback{display:none!important}
+  .q.ok,.q.bad{background:var(--cream)!important;border-color:var(--gold-soft)!important;border-style:dashed!important}
+  /* توزيع الأسئلة بالتساوي على كامل الصفحة فتملأ الورقة دون فراغ كبير أسفلها */
+  .skill{flex:1;display:flex!important;flex-direction:column;justify-content:space-evenly}
+  .spacer{display:none!important}
+}
+@media screen and (max-width:480px){.btn{font-size:12px;padding:8px 10px}.page{padding:10px 8px}.opts{flex-direction:column;gap:4px}}
+</style>
+<script>
+/* ملكية: إعداد المعلم أحمد فتحي أبو جبل — تعريفات العلوم - خالد فهد الهويدي، النسخ الرسمية على نطاقاته المعتمدة فقط */
+(function(){var ok=['ahmdgbl16.github.io','ahmedgabal.com','www.ahmedgabal.com','localhost','127.0.0.1',''];var h=location.hostname,p=location.protocol;if(p==='capacitor:'||p==='ionic:'||p==='file:'||ok.indexOf(h)>-1)return;document.documentElement.style.display='none';document.addEventListener('DOMContentLoaded',function(){document.body.innerHTML='<div dir="rtl" style="font-family:sans-serif;text-align:center;padding:60px 24px;font-size:22px;line-height:2">هذا التطبيق ملك للمعلم أحمد فتحي أبو جبل<br>وهذه نسخة غير مصرح بها لا تعمل خارج المواقع الرسمية</div>';document.documentElement.style.display='block';});})();
+</script>
+</head>
+<body>
+<div class="app-title no-print hf">العلوم – تعريفات مختصرة للحفظ السريع</div>
+<div class="toolbar no-print">
+  <button class="btn alt hf" onclick="resetAll()">↺ إعادة التعيين</button>
+  <button class="btn hf" onclick="window.print()">📄 تصدير PDF</button>
+  <div class="score" id="score">الدرجة: ٠ / ١٢</div>
+</div>
+
+<div id="pages">
+
+<!-- الصفحة ١ -->
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">تعريفات العلوم (مختصرة)</h1>
+    <p class="sub">كل تعريف سطر واحد فقط · تصحيح تلقائي فوري</p>
+  </header>
+  <div class="idline"><span>الاسم: خالد فهد الهويدي</span><span>الصف: الثاني المتوسط</span><span>التاريخ:</span></div>
+
+  <div class="skill">
+    <h3 class="hf"><span class="ic">١</span> اختر التعريف الصحيح</h3>
+
+    <div class="q" data-ans="وحدات وراثية تحمل الصفات من الآباء إلى الأبناء" data-pts="1">
+      <span class="q-num">١</span>
+      <span class="q-txt">الجينات هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="q1" value="وحدات وراثية تحمل الصفات من الآباء إلى الأبناء"> وحدات وراثية تحمل الصفات من الآباء إلى الأبناء</label>
+        <label><input type="radio" name="q1" value="خلايا الدم الحمراء"> خلايا الدم الحمراء</label>
+        <label><input type="radio" name="q1" value="أعضاء الهضم"> أعضاء الهضم</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="وحدة البناء والوظيفة في الكائنات الحية" data-pts="1">
+      <span class="q-num">٢</span>
+      <span class="q-txt">الخلية هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="q2" value="وحدة البناء والوظيفة في الكائنات الحية"> وحدة البناء والوظيفة في الكائنات الحية</label>
+        <label><input type="radio" name="q2" value="جزء من العظم"> جزء من العظم</label>
+        <label><input type="radio" name="q2" value="نوع من البكتيريا"> نوع من البكتيريا</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="المادة الوراثية داخل نواة الخلية" data-pts="1">
+      <span class="q-num">٣</span>
+      <span class="q-txt">DNA هو:</span>
+      <div class="opts">
+        <label><input type="radio" name="q3" value="المادة الوراثية داخل نواة الخلية"> المادة الوراثية داخل نواة الخلية</label>
+        <label><input type="radio" name="q3" value="نوع من الفيتامينات"> نوع من الفيتامينات</label>
+        <label><input type="radio" name="q3" value="سائل في الدم"> سائل في الدم</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="انتقال الصفات الوراثية من جيل إلى آخر" data-pts="1">
+      <span class="q-num">٤</span>
+      <span class="q-txt">الوراثة هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="q4" value="انتقال الصفات الوراثية من جيل إلى آخر"> انتقال الصفات الوراثية من جيل إلى آخر</label>
+        <label><input type="radio" name="q4" value="عملية التنفس"> عملية التنفس</label>
+        <label><input type="radio" name="q4" value="حركة النبات"> حركة النبات</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="صفة تظهر حتى لو وُجدت نسخة واحدة من الجين" data-pts="1">
+      <span class="q-num">٥</span>
+      <span class="q-txt">الصفة السائدة هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="q5" value="صفة تظهر حتى لو وُجدت نسخة واحدة من الجين"> صفة تظهر حتى لو وُجدت نسخة واحدة من الجين</label>
+        <label><input type="radio" name="q5" value="صفة تختفي دائمًا"> صفة تختفي دائمًا</label>
+        <label><input type="radio" name="q5" value="صفة غير وراثية"> صفة غير وراثية</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="صفة لا تظهر إلا بوجود نسختين من الجين" data-pts="1">
+      <span class="q-num">٦</span>
+      <span class="q-txt">الصفة المتنحية هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="q6" value="صفة لا تظهر إلا بوجود نسختين من الجين"> صفة لا تظهر إلا بوجود نسختين من الجين</label>
+        <label><input type="radio" name="q6" value="صفة تظهر دائمًا"> صفة تظهر دائمًا</label>
+        <label><input type="radio" name="q6" value="صفة مكتسبة"> صفة مكتسبة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة العلوم</span><span>صفحة ١ من ٢</span></div>
+</section>
+
+<!-- الصفحة ٢ -->
+<section class="page">
+  <i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i>
+  <header>
+    <div class="ribbon hf">بِإِشْرَافِ الْمُعَلِّمِ: أَحْمَد أَبُو جَبَل</div>
+    <h1 class="hf">تعريفات العلوم (تابع)</h1>
+    <p class="sub">تعريفات مختصرة للحفظ السريع</p>
+  </header>
+
+  <div class="skill">
+    <h3 class="hf"><span class="ic">٢</span> أكمل التعريفات</h3>
+
+    <div class="q" data-ans="مجموعة من الخلايا المتشابهة تؤدي وظيفة واحدة" data-pts="1">
+      <span class="q-num">٧</span>
+      <span class="q-txt">النسيج هو:</span>
+      <div class="opts">
+        <label><input type="radio" name="q7" value="مجموعة من الخلايا المتشابهة تؤدي وظيفة واحدة"> مجموعة من الخلايا المتشابهة تؤدي وظيفة واحدة</label>
+        <label><input type="radio" name="q7" value="عضو كامل"> عضو كامل</label>
+        <label><input type="radio" name="q7" value="جهاز في الجسم"> جهاز في الجسم</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="مجموعة أنسجة تعمل معًا لأداء وظيفة معينة" data-pts="1">
+      <span class="q-num">٨</span>
+      <span class="q-txt">العضو هو:</span>
+      <div class="opts">
+        <label><input type="radio" name="q8" value="مجموعة أنسجة تعمل معًا لأداء وظيفة معينة"> مجموعة أنسجة تعمل معًا لأداء وظيفة معينة</label>
+        <label><input type="radio" name="q8" value="خلية واحدة"> خلية واحدة</label>
+        <label><input type="radio" name="q8" value="نوع من البكتيريا"> نوع من البكتيريا</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="مجموعة أعضاء تعمل معًا لأداء وظيفة كبرى" data-pts="1">
+      <span class="q-num">٩</span>
+      <span class="q-txt">الجهاز هو:</span>
+      <div class="opts">
+        <label><input type="radio" name="q9" value="مجموعة أعضاء تعمل معًا لأداء وظيفة كبرى"> مجموعة أعضاء تعمل معًا لأداء وظيفة كبرى</label>
+        <label><input type="radio" name="q9" value="نسيج فقط"> نسيج فقط</label>
+        <label><input type="radio" name="q9" value="خلية متخصصة"> خلية متخصصة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الكائنات التي تصنع غذائها بنفسها" data-pts="1">
+      <span class="q-num">١٠</span>
+      <span class="q-txt">المنتجات هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="q10" value="الكائنات التي تصنع غذائها بنفسها"> الكائنات التي تصنع غذائها بنفسها</label>
+        <label><input type="radio" name="q10" value="الكائنات التي تأكل غيرها"> الكائنات التي تأكل غيرها</label>
+        <label><input type="radio" name="q10" value="الكائنات المحللة"> الكائنات المحللة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الكائنات التي تتغذى على كائنات أخرى" data-pts="1">
+      <span class="q-num">١١</span>
+      <span class="q-txt">المستهلكات هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="q11" value="الكائنات التي تتغذى على كائنات أخرى"> الكائنات التي تتغذى على كائنات أخرى</label>
+        <label><input type="radio" name="q11" value="النباتات الخضراء"> النباتات الخضراء</label>
+        <label><input type="radio" name="q11" value="البكتيريا المحللة"> البكتيريا المحللة</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-ans="الكائنات التي تحلل بقايا الكائنات الميتة" data-pts="1">
+      <span class="q-num">١٢</span>
+      <span class="q-txt">المحللات هي:</span>
+      <div class="opts">
+        <label><input type="radio" name="q12" value="الكائنات التي تحلل بقايا الكائنات الميتة"> الكائنات التي تحلل بقايا الكائنات الميتة</label>
+        <label><input type="radio" name="q12" value="الحيوانات آكلة اللحوم"> الحيوانات آكلة اللحوم</label>
+        <label><input type="radio" name="q12" value="النباتات الزهرية"> النباتات الزهرية</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <div class="note">💡 كل تعريف سطر واحد فقط · اختر الإجابة فيظهر التصحيح فورًا</div>
+  <div class="spacer"></div>
+  <div class="foot"><span>إعداد: أ. أحمد أبو جبل</span><span>مادة العلوم</span><span>صفحة ٢ من ٢</span></div>
+</section>
+</div>
+
+<script>function _0x28b7(_0x4ff6c7,_0xdd1df1){_0x4ff6c7=_0x4ff6c7-0x118;const _0x3eda4b=_0x3eda();let _0x28b713=_0x3eda4b[_0x4ff6c7];if(_0x28b7['bdYlwh']===undefined){var _0x26938d=function(_0x4cf133){const _0x25f36c='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x91f563='',_0x26c8ca='';for(let _0x5a9f32=0x0,_0x1d0203,_0x536b2c,_0x5eb6eb=0x0;_0x536b2c=_0x4cf133['charAt'](_0x5eb6eb++);~_0x536b2c&&(_0x1d0203=_0x5a9f32%0x4?_0x1d0203*0x40+_0x536b2c:_0x536b2c,_0x5a9f32++%0x4)?_0x91f563+=String['fromCharCode'](0xff&_0x1d0203>>(-0x2*_0x5a9f32&0x6)):0x0){_0x536b2c=_0x25f36c['indexOf'](_0x536b2c);}for(let _0x39722e=0x0,_0x563fef=_0x91f563['length'];_0x39722e<_0x563fef;_0x39722e++){_0x26c8ca+='%'+('00'+_0x91f563['charCodeAt'](_0x39722e)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x26c8ca);};_0x28b7['MrZVsh']=_0x26938d,_0x28b7['EjfmDz']={},_0x28b7['bdYlwh']=!![];}const _0x3ee92f=_0x3eda4b[0x0],_0x18984b=_0x4ff6c7+_0x3ee92f,_0x108f7f=_0x28b7['EjfmDz'][_0x18984b];return!_0x108f7f?(_0x28b713=_0x28b7['MrZVsh'](_0x28b713),_0x28b7['EjfmDz'][_0x18984b]=_0x28b713):_0x28b713=_0x108f7f,_0x28b713;}const _0x2bc222=_0x28b7;function _0x3eda(){const _0x1d8b69=['CMvTB3zL','ChrZ','lMzLzwrIywnR','ntC0mJK0ofruAxHUqW','mtbMu09SyKe','4PQG77IpinIL2kZyP9IO2kKG2k7yP9I32kByQsdcTYdyP9Me2lxyRDMk2k3yQtOGpgi+','mte3nti1mfP6y2TdEq','2AdzODMI2ApzPnML2ABzP9MO2AK','otG4odqXs2LWy0XT','Dg9Nz2XL','Aw5Uzxjive1m','odmXoda2meDny0LsqW','DMfSDwu','y2HLy2TLza','yw5Z','Aw5WDxrBDMfSDwu9iG','zgf0yxnLDa','y2HHBMDL','mti2mty3mdrWrhbWDg4','yMfK','nMHkB1r1vq','CxvLCNLtzwXLy3rVCG','mZi3odKYmdvHtKv3vg0','yMvMB3jLChjPBNq','Aw5WDxrBDhLWzt1YywrPB10','Aw5WDxq6y2HLy2TLza','CMvWBgfJzq','mteZnJe5mdnVzwjhzM0','ywz0zxjWCMLUDa','pc9IpG','zM9YrwfJAa','neX0rwnJAW','4PYfinIL2kZyP9IO2kKG2lxyRDMk2k3yQq','CxvLCNLtzwXLy3rVCKfSBa','Dgv4DenVBNrLBNq','y2XHC3nmAxn0'];_0x3eda=function(){return _0x1d8b69;};return _0x3eda();}(function(_0x243afe,_0x3e6532){const _0x29469d=_0x28b7,_0x183640=_0x243afe();while(!![]){try{const _0x94a1f8=parseInt(_0x29469d(0x11a))/0x1*(-parseInt(_0x29469d(0x131))/0x2)+-parseInt(_0x29469d(0x118))/0x3+parseInt(_0x29469d(0x139))/0x4+parseInt(_0x29469d(0x11d))/0x5*(-parseInt(_0x29469d(0x126))/0x6)+-parseInt(_0x29469d(0x12d))/0x7+parseInt(_0x29469d(0x124))/0x8+-parseInt(_0x29469d(0x128))/0x9*(-parseInt(_0x29469d(0x13a))/0xa);if(_0x94a1f8===_0x3e6532)break;else _0x183640['push'](_0x183640['shift']());}catch(_0x23d8ca){_0x183640['push'](_0x183640['shift']());}}}(_0x3eda,0xf41d9));const AR=_0x2bc222(0x119),ar=_0x91f563=>String(_0x91f563)[_0x2bc222(0x12c)](/\d/g,_0x26c8ca=>AR[_0x26c8ca]);function check(_0x5a9f32){const _0x157d6b=_0x2bc222,_0x1d0203=_0x5a9f32[_0x157d6b(0x127)]('input:checked'),_0x536b2c=_0x5a9f32[_0x157d6b(0x127)](_0x157d6b(0x138));if(!_0x1d0203){_0x5a9f32[_0x157d6b(0x135)][_0x157d6b(0x136)]('ok',_0x157d6b(0x125)),_0x536b2c[_0x157d6b(0x134)]='';return;}const _0x5eb6eb=_0x1d0203['value']===_0x5a9f32[_0x157d6b(0x122)][_0x157d6b(0x120)];_0x5a9f32[_0x157d6b(0x135)]['toggle']('ok',_0x5eb6eb),_0x5a9f32[_0x157d6b(0x135)][_0x157d6b(0x11b)](_0x157d6b(0x125),!_0x5eb6eb),_0x5eb6eb?_0x536b2c[_0x157d6b(0x11c)]=_0x157d6b(0x132):_0x536b2c[_0x157d6b(0x11c)]=_0x157d6b(0x13b)+_0x5a9f32[_0x157d6b(0x122)][_0x157d6b(0x120)]+_0x157d6b(0x12f),updateScore();}function updateScore(){const _0x479c32=_0x2bc222;let _0x39722e=0x0,_0x563fef=0x0;document['querySelectorAll']('.q')[_0x479c32(0x130)](_0x16e59b=>{const _0x42cad1=_0x479c32,_0x11d4cc=parseFloat(_0x16e59b['dataset'][_0x42cad1(0x137)])||0x1;_0x563fef+=_0x11d4cc;if(_0x16e59b[_0x42cad1(0x135)]['contains']('ok'))_0x39722e+=_0x11d4cc;}),document['getElementById']('score')[_0x479c32(0x134)]='الدرجة:\x20'+ar(_0x39722e)+'\x20/\x20'+ar(_0x563fef);}function resetAll(){const _0x3075f5=_0x2bc222;document[_0x3075f5(0x133)](_0x3075f5(0x12a))[_0x3075f5(0x130)](_0x53f692=>_0x53f692[_0x3075f5(0x11f)]=![]),document['querySelectorAll']('.q')[_0x3075f5(0x130)](_0x4a18ae=>{const _0x3fb152=_0x3075f5;_0x4a18ae[_0x3fb152(0x135)][_0x3fb152(0x136)]('ok',_0x3fb152(0x125)),_0x4a18ae[_0x3fb152(0x127)](_0x3fb152(0x138))[_0x3fb152(0x134)]='';}),updateScore();}document['addEventListener'](_0x2bc222(0x123),_0x3e4f37=>{const _0x3d4567=_0x3e4f37['target']['closest']('.q');if(_0x3d4567)check(_0x3d4567);});let savedAnswers=null;function preparePaperPrint(){const _0x551d28=_0x2bc222;savedAnswers=[],document[_0x551d28(0x133)]('.q')[_0x551d28(0x130)](_0x2736f1=>{const _0x3aad5f=_0x551d28,_0x31c75c=_0x2736f1[_0x3aad5f(0x127)](_0x3aad5f(0x12b));savedAnswers['push'](_0x31c75c?_0x31c75c[_0x3aad5f(0x11e)]:null);if(_0x31c75c)_0x31c75c[_0x3aad5f(0x11f)]=![];_0x2736f1[_0x3aad5f(0x135)][_0x3aad5f(0x136)]('ok',_0x3aad5f(0x125));const _0xce35da=_0x2736f1[_0x3aad5f(0x127)](_0x3aad5f(0x138));if(_0xce35da)_0xce35da[_0x3aad5f(0x134)]='';}),updateScore();}function restoreAfterPrint(){const _0x3b270e=_0x2bc222;if(!savedAnswers)return;document[_0x3b270e(0x133)]('.q')['forEach']((_0x1107d1,_0x273edf)=>{const _0x5bd04a=_0x3b270e,_0x1b2d61=savedAnswers[_0x273edf];if(_0x1b2d61){const _0x18bb1f=_0x1107d1[_0x5bd04a(0x127)](_0x5bd04a(0x121)+_0x1b2d61+'\x22]');_0x18bb1f&&(_0x18bb1f[_0x5bd04a(0x11f)]=!![],check(_0x1107d1));}}),savedAnswers=null;}window['addEventListener'](_0x2bc222(0x129),preparePaperPrint),window['addEventListener'](_0x2bc222(0x12e),restoreAfterPrint),updateScore();</script>
+
+<!-- trial15-gate -->
+<div id="trialGate" style="display:none;position:fixed;inset:0;z-index:2147483647;background:#0c1a10;color:#fff;font-family:system-ui,sans-serif;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
+  <div style="max-width:560px;width:100%;background:#12271a;border:2px solid #c9a227;border-radius:22px;padding:38px 26px;text-align:center;box-sizing:border-box">
+    <div style="font-size:60px">🔒</div>
+    <h2 style="font-size:32px;margin:12px 0;line-height:1.7">تم الوصول إلى الحد الأقصى من الاستخدام المجاني</h2>
+    <p style="font-size:22px;line-height:1.9">للحصول على النسخة الكاملة المفتوحة تواصل مع الرقم</p>
+    <p style="font-size:32px;font-weight:900;direction:ltr;margin:6px 0">00966561309994</p>
+    <p style="font-size:24px;font-weight:800;margin:8px 0">المالك: أحمد فتحي أبو جبل</p>
+    <div style="margin-top:14px">
+      <a href="tel:+966561309994" style="display:inline-block;background:#1d7a3a;color:#fff;text-decoration:none;font-size:22px;font-weight:800;border-radius:14px;padding:12px 22px;margin:4px">📞 اتصال</a>
+      <a href="https://api.whatsapp.com/send?phone=966561309994" style="display:inline-block;background:#1d7a3a;color:#fff;text-decoration:none;font-size:22px;font-weight:800;border-radius:14px;padding:12px 22px;margin:4px">💬 واتساب</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    if(location.protocol === "file:") return;
+    var key = "trial15:" + location.host + location.pathname;
+    var n = parseInt(localStorage.getItem(key) || "0", 10) || 0;
+    n++;
+    localStorage.setItem(key, String(n));
+    if(n > 15){
+      var g = document.getElementById("trialGate");
+      if(g){ g.style.display = "flex"; }
+      document.body.style.overflow = "hidden";
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
